@@ -38,7 +38,6 @@ import org.bukkit.plugin.Plugin;
 import titleapi.TitleAPI;
 import com.google.common.io.ByteArrayDataOutput;
 import com.google.common.io.ByteStreams;
-import com.wasteofplastic.askyblock.ASkyBlockAPI;
 
 ;
 
@@ -614,24 +613,6 @@ public class Commands implements CommandExecutor {
 				}
 			}, 30);
 
-			break;
-		case "sbtest":
-			HashMap<String, Boolean> chalMap = ASkyBlockAPI.getInstance()
-					.getChallengeStatus(((Player) sender).getUniqueId());
-			Iterator it = chalMap.entrySet().iterator();
-			String color = ChatColor.RED + "";
-
-			while (it.hasNext()) {
-
-				Map.Entry pair = (Map.Entry) it.next();
-				if (pair.getValue().toString().equals("true")) {
-					color = ChatColor.GREEN + "";
-				}
-				((Player) sender).sendMessage(pair.getKey() + " | " + color
-						+ pair.getValue());
-				it.remove(); // avoids a ConcurrentModificationException
-				color = ChatColor.RED + "";
-			}
 			break;
 		case "headofplayer":
 		case "face":
