@@ -99,7 +99,7 @@ public class Ranks {
 	public void congratsPromotion(String promoted, String newRank) {
 
 		// RG.sendMessage(true, promoted, ChatColor.GOLD
-		// + "[RunicRanks] Congratulations, " + promoted
+		// + "\u00a7a\u25b2 \u00a7rCongratulations, " + promoted
 		// + ", on promoting to " + newRank + "!");
 
 		for (Player p : Bukkit.getOnlinePlayers()) {
@@ -122,8 +122,7 @@ public class Ranks {
 				"dbPassword"));
 		final Connection d = MySQL.openConnection();
 
-		user.sendMessage(ChatColor.GRAY
-				+ "[RunicRanks] Listing player kill counts...");
+		user.sendMessage("\u00a7a\u25b2 " + ChatColor.GRAY + "Listing player kill counts...");
 
 		for (Player p : Bukkit.getOnlinePlayers()) {
 			try {
@@ -193,8 +192,7 @@ public class Ranks {
 		int balance = 0;
 		int isNominated = 0;
 
-		user.sendMessage(ChatColor.GRAY
-				+ "[RunicRanks] Listing player stats...");
+		user.sendMessage("\u00a7a\u25b2 " + ChatColor.GRAY + "Listing player stats...");
 
 		for (Player p : Bukkit.getOnlinePlayers()) {
 			try {
@@ -268,8 +266,7 @@ public class Ranks {
 			nomRedux = 0;
 		}
 
-		user.sendMessage(ChatColor.GRAY
-				+ "[RunicRanks] Listing promotion requirements...");
+		user.sendMessage("\u00a7a\u25b2 " + ChatColor.GRAY + "Listing promotion requirements...");
 		user.sendMessage(ChatColor.DARK_GREEN + "Runner - " + ChatColor.GRAY
 				+ RUNNER_DAYS + " days or 15 votes, " + RUNNER_RUNICS + " R.");
 		user.sendMessage(ChatColor.GRAY + RUNNER_KILLS);
@@ -408,14 +405,13 @@ public class Ranks {
 			break;
 		}
 		if (converted) {
-			user.sendMessage(ChatColor.YELLOW + "[RunicRanks]" + ChatColor.GOLD
+			user.sendMessage("\u00a7a\u25b2 " + ChatColor.YELLOW + "" + ChatColor.GOLD
 					+ " Welcome to the new ranks system!!");
-			user.sendMessage(ChatColor.YELLOW + "[RunicRanks]" + ChatColor.GOLD
+			user.sendMessage("\u00a7a\u25b2 " + ChatColor.YELLOW + "" + ChatColor.GOLD
 					+ " To learn how to get to the next rank, type /promote");
-			user.sendMessage(ChatColor.YELLOW + "[RunicRanks]" + ChatColor.GOLD
+			user.sendMessage("\u00a7a\u25b2 " + ChatColor.YELLOW + "" + ChatColor.GOLD
 					+ " To see what ranks we have, type /ranks");
-			user.sendMessage(ChatColor.YELLOW
-					+ "[RunicRanks]"
+			user.sendMessage("\u00a7a\u25b2 " + ChatColor.YELLOW + ""
 					+ ChatColor.GOLD
 					+ " To learn about perks: http://www.runic-paradise.com/ranks.php");
 			Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "sc Converting "
@@ -477,14 +473,12 @@ public class Ranks {
 						+ (nominations + 1) + "' WHERE PlayerName='" + nominee
 						+ "';");
 				d.close();
-				sender.sendMessage(ChatColor.DARK_GREEN
-						+ "[RunicRanks] Success! " + nominee + " now has "
+				sender.sendMessage("\u00a7a\u25b2 " + ChatColor.DARK_GREEN + "Success! " + nominee + " now has "
 						+ (nominations + 1) + " nominations");
 				sender.getServer()
 						.getPlayer(nominee)
 						.sendMessage(
-								ChatColor.DARK_GREEN
-										+ "[RunicRanks] You have just been nominated for faster promotions by "
+								"\u00a7a\u25b2 " + ChatColor.DARK_GREEN + "You have just been nominated for faster promotions by "
 										+ sender.getDisplayName());
 				sender.getServer()
 						.getPlayer(nominee)
@@ -652,8 +646,7 @@ public class Ranks {
 					&& checkMazes) {
 				if (execute == false) {
 					// just checking... we're not executing the promotion!!
-					user.sendMessage(ChatColor.DARK_GREEN
-							+ "[RunicRanks] Congratulations! You qualify for a promotion!");
+					user.sendMessage("\u00a7a\u25b2 " + ChatColor.DARK_GREEN + "Congratulations! You qualify for a promotion!");
 					user.sendMessage(ChatColor.DARK_GREEN
 							+ "Promotion to Master costs " + MASTER_RUNICS
 							+ " Runics.");
@@ -666,8 +659,7 @@ public class Ranks {
 					RunicSkyblock.economy.withdrawPlayer(user.getName(), MASTER_RUNICS);
 					RunicSkyblock.perms.playerAddGroup(user, "Master");
 					RunicSkyblock.perms.playerRemoveGroup(user, "Champion");
-					user.sendMessage(ChatColor.DARK_GREEN
-							+ "[RunicRanks] Congratulations! You have been promoted!");
+					user.sendMessage("\u00a7a\u25b2 " + ChatColor.DARK_GREEN + "Congratulations! You have been promoted!");
 					Ranks tempRank = new Ranks();
 					tempRank.congratsPromotion(user.getName(), "Master");
 					logPromotion(user.getName(), "Master", new Date().getTime());
@@ -767,8 +759,7 @@ public class Ranks {
 					&& checkMazes) {
 				if (execute == false) {
 					// just checking... we're not executing the promotion!!
-					user.sendMessage(ChatColor.DARK_GREEN
-							+ "[RunicRanks] Congratulations! You qualify for a promotion!");
+					user.sendMessage("\u00a7a\u25b2 " + ChatColor.DARK_GREEN + "Congratulations! You qualify for a promotion!");
 					user.sendMessage(ChatColor.DARK_GREEN
 							+ "Promotion to ARCHITECT costs "
 							+ ARCHITECT_RUNICS + " Runics.");
@@ -781,8 +772,7 @@ public class Ranks {
 					RunicSkyblock.economy.withdrawPlayer(user.getName(), ARCHITECT_RUNICS);
 					RunicSkyblock.perms.playerAddGroup(user, "Architect");
 					RunicSkyblock.perms.playerRemoveGroup(user, "Builder");
-					user.sendMessage(ChatColor.DARK_GREEN
-							+ "[RunicRanks] Congratulations! You have been promoted!");
+					user.sendMessage("\u00a7a\u25b2 " + ChatColor.DARK_GREEN + "Congratulations! You have been promoted!");
 					Ranks tempRank = new Ranks();
 					tempRank.congratsPromotion(user.getName(), "Architect");
 					logPromotion(user.getName(), "Architect",
@@ -794,16 +784,14 @@ public class Ranks {
 
 			break;
 		default:
-			user.sendMessage(ChatColor.RED
-					+ "[RunicRanks] There are no more promotions at your rank!");
+			user.sendMessage("\u00a7a\u25b2 " + ChatColor.RED + "There are no more promotions at your rank!");
 			break;
 		}
 
 		// if player isnt eligible, give them all the stored responses to tell
 		// them why
 		if (ineligible == true) {
-			user.sendMessage(ChatColor.RED
-					+ "[RunicRanks] You do not qualify for a promotion yet...");
+			user.sendMessage("\u00a7a\u25b2 " + ChatColor.RED + "You do not qualify for a promotion yet...");
 			String[] itemArray = new String[failureResponse.size()];
 			String[] returnedArray = failureResponse.toArray(itemArray);
 

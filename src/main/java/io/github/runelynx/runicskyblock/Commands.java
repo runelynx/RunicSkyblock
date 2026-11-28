@@ -138,7 +138,7 @@ public class Commands implements CommandExecutor {
 
 					getLogger().log(
 							Level.INFO,
-							"[RP] Player " + p.getName()
+							"Player " + p.getName()
 									+ " isn't in our DB yet.");
 					return true;
 				} else {
@@ -881,7 +881,7 @@ public class Commands implements CommandExecutor {
 	public void congratsPromotion(String promoted, String newRank) {
 
 		// RG.sendMessage(true, promoted, ChatColor.GOLD
-		// + "[RunicRanks] Congratulations, " + promoted
+		// + "\u00a7a\u25b2 \u00a7rCongratulations, " + promoted
 		// + ", on promoting to " + newRank + "!");
 
 		for (Player p : Bukkit.getOnlinePlayers()) {

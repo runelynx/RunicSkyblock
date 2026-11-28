@@ -527,7 +527,7 @@ public class RunicSkyblock extends JavaPlugin implements PluginMessageListener, 
 
 		if (rowCount != rowCountnameMatch) {
 			Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "sc Name change detected for " + playerName);
-			Bukkit.getLogger().log(Level.INFO, "[RP] Name change detected for " + playerName);
+			Bukkit.getLogger().log(Level.INFO, "Name change detected for " + playerName);
 		}
 
 		try {
@@ -568,7 +568,7 @@ public class RunicSkyblock extends JavaPlugin implements PluginMessageListener, 
 				dStmt.setString(4, playerUUID.toString());
 				dStmt.executeUpdate();
 				dStmt.close();
-				Bukkit.getLogger().log(Level.INFO, "[RP] PlayerInfo data updated for " + playerName);
+				Bukkit.getLogger().log(Level.INFO, "PlayerInfo data updated for " + playerName);
 
 				// if this player has MORE than 1 row in the
 				// table
@@ -591,7 +591,7 @@ public class RunicSkyblock extends JavaPlugin implements PluginMessageListener, 
 						dStmt.close();
 
 						Bukkit.getLogger().log(Level.INFO,
-								"[RP] PlayerInfo data [row " + zResult.getInt("ID") + "] updated for " + playerName);
+								"PlayerInfo data [row " + zResult.getInt("ID") + "] updated for " + playerName);
 						// All further rows are invalid, delete
 						// them!
 					} else if (counter > 1) {
@@ -601,7 +601,7 @@ public class RunicSkyblock extends JavaPlugin implements PluginMessageListener, 
 						dStmt.executeUpdate();
 						dStmt.close();
 						Bukkit.getLogger().log(Level.INFO,
-								"[RP] PlayerInfo dupe row cleanup (name change?)! Deleted row " + zResult.getInt("ID"));
+								"PlayerInfo dupe row cleanup (name change?)! Deleted row " + zResult.getInt("ID"));
 					}
 
 					counter++;
