@@ -64,6 +64,7 @@ public class RunicSkyblock extends JavaPlugin implements PluginMessageListener, 
 		instance = this;
 
 		getServer().getPluginManager().registerEvents(this, this);
+		getServer().getPluginManager().registerEvents(new RunicMenu.Guard(), this);
 
 		Bukkit.getLogger().log(Level.INFO, "RunicSkyblock plugin is loading..");
 
@@ -379,7 +380,7 @@ public class RunicSkyblock extends JavaPlugin implements PluginMessageListener, 
 
 	public void showHubAstridTravelMenu(Player p) {
 
-		Inventory faithInventory = Bukkit.createInventory(null, 36, ChatColor.DARK_PURPLE + "Astrid Warp Menu");
+		Inventory faithInventory = RunicMenu.create(RunicMenu.Type.ASTRID_WARP, 36, ChatColor.DARK_PURPLE + "Astrid Warp Menu");
 
 		ItemMeta meta;
 		Random random = new Random();
